@@ -89,7 +89,7 @@ td{border-bottom:1px solid var(--line);padding:10px}tbody tr:hover{background:va
 .note{border:1px solid var(--line);background:var(--card);padding:12px 14px;border-radius:10px;font-size:14px}
 .matrix td,.matrix th{text-align:right}.matrix td:first-child,.matrix th:first-child{text-align:left}
 .hidden{display:none!important}input[type=checkbox]{accent-color:var(--accent)}
-@media(prefers-reduced-motion:no-preference){main>section{animation:up .25s ease both}@keyframes up{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:no-preference){main.anim>section{animation:up .25s ease both}@keyframes up{from{opacity:0;transform:translateY(4px)}}}
 @media(max-width:900px){#appView{display:block}.top{position:sticky;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);z-index:5}.top .wrap{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}.tabs{flex-direction:row;overflow-x:auto;order:3;flex-basis:100%}.tabs button{white-space:nowrap;flex:none}.who{flex-direction:row;border:0;padding:0;margin-left:auto;align-items:center}.who button{width:auto;min-height:34px}.brand span{display:inline}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:90px 1fr auto}.who #whoName{display:none}}
 /* catálogo, pedidos, noticias */
@@ -226,7 +226,7 @@ let timer=setTimeout(()=>{$('#lgState').textContent='La base de datos está tard
 const handlers={};
 async function loadCol(name){
   const r=await API.load(name);if(r.error)console.warn(name,r.error);
-  S[name]=(r.rows||[]).map(x=>Object.assign({id:x.id},x.data));fresh.add(name);handlers[name]&&handlers[name]();
+  const nv=(r.rows||[]).map(x=>Object.assign({id:x.id},x.data));if(r.error&&fresh.has(name))return;const same=fresh.has(name)&&JSON.stringify(nv)===JSON.stringify(S[name]);S[name]=nv;fresh.add(name);if(!same&&handlers[name])handlers[name]();
 }
 async function loadUsers(){const r=await API.users();S.acceso=r||[];if(tab==='usuarios')render()}
 function sub(name,onAll){handlers[name]=onAll;loadCol(name)}
@@ -348,14 +348,16 @@ const optsUbic=sel=>`<option value="bodega"${sel==='bodega'?' selected':''}>Bode
 
 // ---------- vistas ----------
 const main=$('#main');
-function render(){
+let rq=0,lastTab=null,lastHTML='';
+function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;draw()})}
+function draw(){
   if(!session)return;
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-current',b.dataset.t===tab);
   const loaded=NEED[session.rol].every(c=>fresh.has(c));if(['dueno','contador'].includes(session.rol))drawTabs();
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-current',b.dataset.t===tab);
   if(loaded){clearTimeout(timer);$('#stale').classList.add('hidden')}
   const v={resumen:vResumen,caja:vCaja,clientes:vClientes,inventario:vInventario,productos:vProductos,pagar:vPagar,usuarios:vUsuarios,cuenta:vCuenta,catalogo:vCatalogo,mispedidos:vMisPedidos,pedidos:vPedidos,noticias:vNoticias,feed:vFeed,impacto:vImpacto}[tab];
-  const y=scrollY;main.innerHTML=v();scrollTo(0,y);
+  const html=v();if(html===lastHTML&&tab===lastTab)return;const y=scrollY;main.classList.toggle('anim',tab!==lastTab);main.innerHTML=html;lastHTML=html;lastTab=tab;scrollTo(0,y);
 }
 
 function monthly(){
@@ -629,7 +631,7 @@ function csv(rows,cols,name){if(API.demo){toast('En la vista previa no se descar
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 // ---------- acciones ----------
-main.addEventListener('input',e=>{if(e.target.id==='fQ'){window._cf=Object.assign(window._cf||{},{q:e.target.value});clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const i=$('#fQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},300)}});
+main.addEventListener('input',e=>{if(e.target.id==='fQ'){window._cf=Object.assign(window._cf||{},{q:e.target.value});clearTimeout(window._qt);window._qt=setTimeout(()=>{draw();const i=$('#fQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},300)}});
 main.addEventListener('change',e=>{if(e.target.id==='fMes'||e.target.id==='fTipo'){window._cf=Object.assign(window._cf||{},{[e.target.id==='fMes'?'mes':'tipo']:e.target.value});render()}});
 main.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
