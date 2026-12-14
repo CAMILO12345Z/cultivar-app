@@ -490,7 +490,7 @@ function vPagar(){
   const ps=S.pagar.slice().sort(byDate);const tot=ps.filter(p=>!p.pagado).reduce((s,p)=>s+(+p.monto||0),0);
   return `<section class="band"><div class="wrap"><div class="ph"><div><h1>Cuentas por pagar</h1><p>Pendiente <b class="neg">${fmt(tot)}</b></p></div><button class="pri" data-a="pagar" data-id="">+ Nueva deuda</button></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Concepto</th><th class="num">Monto</th><th>Estado</th><th></th></tr></thead><tbody>
-  ${ps.map(p=>`<tr><td>${fdate(p.fecha)}</td><td><b>${esc(p.proveedor)}</b></td><td>${esc(p.concepto||'')}</td><td class="num">${fmt(p.monto)}</td><td>${p.pagado?'<span class="tag in">Pagada</span>':'<span class="tag out">Pendiente</span>'}</td><td style="white-space:nowrap">${p.pagado?'':`<button class="link" data-a="pagado" data-id="${esc(p.id)}">Marcar pagada</button>`}<button class="link" data-a="pagar" data-id="${esc(p.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="6" class="mute">No hay deudas registradas.</td></tr>'}
+  ${ps.map(p=>`<tr><td>${fdate(p.fecha)}</td><td><b>${esc(p.proveedor)}</b></td><td>${esc(p.concepto||'')}</td><td class="num">${fmt(p.monto)}</td><td>${p.pagado?'<span class="tag in">Pagada</span>':'<span class="tag out">Pendiente</span>'}</td><td style="white-space:nowrap">${p.pagado?`<button class="link" data-a="reabrir" data-id="${esc(p.id)}">Dejar pendiente</button>`:`<button class="link" data-a="pagado" data-id="${esc(p.id)}">Marcar pagada</button>`}<button class="link" data-a="pagar" data-id="${esc(p.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="6" class="mute">No hay deudas registradas.</td></tr>'}
   </tbody></table></div></div></section>`;
 }
 
@@ -630,11 +630,67 @@ function pickImage(cb){const i=document.createElement('input');i.type='file';i.a
 function csv(rows,cols,name){if(API.demo){toast('En la vista previa no se descargan archivos. En la app publicada sí.');return}const q=v=>{const s=String(v??'');return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};const txt='﻿'+[cols.map(c=>c[1]).join(';'),...rows.map(r=>cols.map(c=>q(typeof c[0]==='function'?c[0](r):r[c[0]])).join(';'))].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
+// ---------- movimientos conectados: caja ↔ abonos ↔ cuentas por pagar ↔ inventario ----------
+const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+function abonoDeCaja(c){if(!c||c.tipo!=='ingreso')return null;if(c.abonoId)return S.abonos.find(a=>a.id===c.abonoId)||null;
+  const por=S.abonos.find(a=>a.cajaId===c.id);if(por)return por;if(c.categoria!=='Abono de cliente')return null;
+  const usados=new Set(S.caja.filter(x=>x.id!==c.id).map(x=>x.abonoId).filter(Boolean));
+  return S.abonos.find(a=>!a.cajaId&&!usados.has(a.id)&&a.fecha===c.fecha&&Math.abs((+a.monto||0)-(+c.monto||0))<1&&(!c.tercero||nrm(cli(a.clienteId).nombre)===nrm(c.tercero)||nrm(c.descripcion).includes(nrm(cli(a.clienteId).nombre))))||null}
+function cajaDeAbono(a){if(!a)return null;if(a.cajaId)return S.caja.find(c=>c.id===a.cajaId)||null;const por=S.caja.find(c=>c.abonoId===a.id);if(por)return por;
+  return S.caja.find(c=>c.tipo==='ingreso'&&c.categoria==='Abono de cliente'&&!c.abonoId&&abonoDeCaja(c)?.id===a.id)||null}
+function cajaDePago(p){if(!p||!p.pagado)return null;if(p.cajaId)return S.caja.find(c=>c.id===p.cajaId)||null;return S.caja.find(c=>c.pagarId===p.id)||null}
+const sinId=o=>{const x=Object.assign({},o);delete x.id;return x};
+function movForm2(tipo,c={},ab=null){
+  const cid=ab?ab.clienteId:(c.clienteId||'');
+  return movForm(tipo,c)+(tipo==='ingreso'?`<label id="mCliL">Cliente que paga<select name="clienteId"><option value="">Elige el cliente…</option>${optsCli(cid)}</select><span class="small mute" style="display:block;margin-top:4px;font-weight:400">Se descuenta de su saldo pendiente.</span></label>`:'')}
+function ligarCliente(){const cat=$('#mf select[name=categoria]'),l=$('#mCliL');if(!cat||!l)return;const t=()=>l.classList.toggle('hidden',cat.value!=='Abono de cliente');cat.addEventListener('change',t);t()}
+async function guardarMov(tipo,c,d){
+  const cid=c.id||uid('c');const doc={fecha:d.fecha,tipo,descripcion:d.descripcion.trim(),monto:+d.monto,medio:d.medio,categoria:d.categoria,tercero:d.tercero.trim(),nota:d.nota.trim()};
+  const prev=c.id?abonoDeCaja(c):null;
+  if(c.pagarId)doc.pagarId=c.pagarId;
+  if(tipo==='ingreso'&&d.categoria==='Abono de cliente'&&!(c.id&&!prev&&!d.clienteId)){
+    if(!d.clienteId)return'Elige qué cliente hizo el pago.';
+    const aid=prev?prev.id:uid('a');if(!doc.tercero)doc.tercero=cli(d.clienteId).nombre;doc.abonoId=aid;
+    if(!await save('caja/'+cid,doc))return false;
+    await save('abonos/'+aid,{clienteId:d.clienteId,fecha:d.fecha,monto:+d.monto,medio:d.medio==='sin dato'?'':d.medio,nota:prev?.nota||doc.nota||'Pago',cajaId:cid});
+  }else{
+    if(!await save('caja/'+cid,doc))return false;
+    if(prev)await remove('abonos/'+prev.id);
+  }
+  if(c.pagarId){const p=S.pagar.find(x=>x.id===c.pagarId);if(p&&+p.monto!==+doc.monto){/* el pago cambió: la deuda conserva su monto original */}}
+  toast(prev||doc.abonoId?'Movimiento y saldo del cliente actualizados':'Movimiento guardado');return true}
+function linkedClick(a,id,b){
+  if(a==='mov'||a==='editmov'){const c=a==='editmov'?S.caja.find(x=>x.id===id):{};const tipo=c.tipo||b.dataset.tipo;const ab=c.id?abonoDeCaja(c):null;
+    modal(tipo==='ingreso'?(c.id?'Editar ingreso':'Registrar ingreso'):(c.id?'Editar egreso':'Registrar egreso'),movForm2(tipo,c,ab),d=>guardarMov(tipo,c,d));ligarCliente();return true}
+  if(a==='delmov'){const c=S.caja.find(x=>x.id===id);const ab=abonoDeCaja(c);const p=c.pagarId?S.pagar.find(x=>x.id===c.pagarId):S.pagar.find(x=>x.cajaId===c.id);
+    modal('¿Borrar este movimiento?',`<p>${esc(c.descripcion)} · ${fmt(c.monto)} (${fdate(c.fecha)})</p>${ab?`<p class="note">También se borra el abono de <b>${esc(cli(ab.clienteId).nombre)}</b>, así que su saldo pendiente sube ${fmt(ab.monto)}.</p>`:''}${p?`<p class="note">La deuda con <b>${esc(p.proveedor)}</b> vuelve a quedar pendiente.</p>`:''}`,
+    async()=>{await remove('caja/'+id);if(ab)await remove('abonos/'+ab.id);if(p)await save('pagar/'+p.id,Object.assign(sinId(p),{pagado:false,fechaPago:null,cajaId:null}));toast(ab?'Borrado. El saldo del cliente se actualizó.':'Movimiento borrado');return true},'Borrar');return true}
+  if(a==='abono'){const c0=b.dataset.cli||S.clientes[0]?.id;
+    modal('Registrar abono',`<label>Cliente<select name="clienteId">${optsCli(c0)}</select></label><label>Fecha<input type="date" name="fecha" required value="${today()}"></label><div class="grid2" style="gap:12px"><label>Monto<input type="number" name="monto" min="1" step="1" required></label><label>Medio<select name="medio"><option>banco</option><option>efectivo</option></select></label></div><label>Concepto<input name="nota" value="Pago parcial"></label><label class="chk"><input type="checkbox" name="caja" checked>Registrar también como ingreso en caja</label>`,
+    async d=>{const aid=uid('a'),cid=d.caja?uid('c'):null;const ok=await save('abonos/'+aid,Object.assign({clienteId:d.clienteId,fecha:d.fecha,monto:+d.monto,medio:d.medio,nota:d.nota.trim()},cid?{cajaId:cid}:{}));if(!ok)return false;
+      if(cid)await save('caja/'+cid,{fecha:d.fecha,tipo:'ingreso',descripcion:'Abono '+cli(d.clienteId).nombre,monto:+d.monto,medio:d.medio,categoria:'Abono de cliente',tercero:cli(d.clienteId).nombre,nota:'',abonoId:aid});
+      toast('Abono guardado y saldo actualizado');return true});return true}
+  if(a==='delabo'){const x=S.abonos.find(y=>y.id===id);const c=cajaDeAbono(x);
+    modal('¿Borrar este abono?',`<p>Abono de ${fmt(x.monto)} del ${fdate(x.fecha)}. El saldo pendiente de ${esc(cli(x.clienteId).nombre)} sube ${fmt(x.monto)}.</p>${c?`<p class="note">También se borra el ingreso en caja «${esc(c.descripcion)}» del ${fdate(c.fecha)}.</p>`:''}`,
+    async()=>{await remove('abonos/'+id);if(c)await remove('caja/'+c.id);toast('Abono borrado y saldo actualizado');return true},'Borrar');return true}
+  if(a==='delent'){const x=S.entregas.find(y=>y.id===id);const st=S.stock.find(s=>s.id===x.clienteId+'__'+x.productoId);
+    modal('¿Borrar esta entrega?',`<p>${esc(pname(x.productoId))} · ${fmt(x.valor)} (${fdate(x.fecha)}). El saldo pendiente de ${esc(cli(x.clienteId).nombre)} baja ${fmt(x.valor)}.</p><label class="chk"><input type="checkbox" name="devolver"${st&&+st.cantidad>=+x.cantidad?' checked':''}>Devolver ${fnum(x.cantidad)}${prod(x.productoId).unidad==='g'?' g':''} del stock de la tienda a la bodega</label>`,
+    async d=>{await remove('entregas/'+id);if(d.devolver){await addStock(x.clienteId,x.productoId,-x.cantidad);await addStock('bodega',x.productoId,+x.cantidad);await save('traslados/'+uid('t'),{fecha:today(),productoId:x.productoId,cantidad:+x.cantidad,desde:x.clienteId,hacia:'bodega',motivo:'entrega borrada'})}toast('Entrega borrada y saldo actualizado');return true},'Borrar');return true}
+  if(a==='pagar'){const p=S.pagar.find(y=>y.id===id)||{};modal(p.id?'Editar deuda':'Nueva deuda con proveedor',`<label>Proveedor<input name="proveedor" required value="${esc(p.proveedor||'')}"></label><label>Concepto<input name="concepto" value="${esc(p.concepto||'')}"></label><div class="grid2" style="gap:12px"><label>Monto<input type="number" name="monto" min="1" required value="${esc(p.monto||'')}"></label><label>Fecha<input type="date" name="fecha" value="${esc(p.fecha||today())}"></label></div>${p.id?`<p><button type="button" class="del" id="pDel">Borrar esta deuda</button></p>`:''}`,
+    d=>save('pagar/'+(p.id||uid('d')),Object.assign(p.id?sinId(p):{pagado:false},{proveedor:d.proveedor.trim(),concepto:d.concepto.trim(),monto:+d.monto,fecha:d.fecha})));
+    const del=$('#pDel');if(del)del.onclick=()=>{const c=cajaDePago(p);modal('¿Borrar esta deuda?',`<p>${esc(p.proveedor)} · ${fmt(p.monto)}</p>${c?`<p class="note">También se borra su pago en caja del ${fdate(c.fecha)} (${fmt(c.monto)}).</p>`:''}`,async()=>{await remove('pagar/'+p.id);if(c)await remove('caja/'+c.id);toast('Deuda borrada');return true},'Borrar')};return true}
+  if(a==='pagado'){const p=S.pagar.find(y=>y.id===id);modal('Marcar como pagada',`<p>${esc(p.proveedor)} · ${fmt(p.monto)}</p><label class="chk"><input type="checkbox" name="caja" checked>Registrar el pago como egreso en caja hoy</label><label>Medio<select name="medio"><option>efectivo</option><option>banco</option></select></label>`,
+    async d=>{const cid=d.caja?uid('c'):null;const x=Object.assign(sinId(p),{pagado:true,fechaPago:today()},cid?{cajaId:cid}:{});if(!await save('pagar/'+id,x))return false;
+      if(cid)await save('caja/'+cid,{fecha:today(),tipo:'egreso',descripcion:'Pago '+p.proveedor+(p.concepto?' · '+p.concepto:''),monto:+p.monto,medio:d.medio,categoria:/mantequilla|roberto/i.test(p.proveedor+p.concepto)?'Proveedor mantequilla':'Otro gasto',tercero:p.proveedor,nota:'',pagarId:id});toast('Deuda pagada y caja actualizada');return true},'Confirmar');return true}
+  if(a==='reabrir'){const p=S.pagar.find(y=>y.id===id);const c=cajaDePago(p);modal('Volver a dejar pendiente',`<p>${esc(p.proveedor)} · ${fmt(p.monto)}</p>${c?`<p class="note">Se borra su pago en caja del ${fdate(c.fecha)}.</p>`:''}`,async()=>{await save('pagar/'+id,Object.assign(sinId(p),{pagado:false,fechaPago:null,cajaId:null}));if(c)await remove('caja/'+c.id);return true},'Confirmar');return true}
+  return false}
+
 // ---------- acciones ----------
 main.addEventListener('input',e=>{if(e.target.id==='fQ'){window._cf=Object.assign(window._cf||{},{q:e.target.value});clearTimeout(window._qt);window._qt=setTimeout(()=>{draw();const i=$('#fQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},300)}});
 main.addEventListener('change',e=>{if(e.target.id==='fMes'||e.target.id==='fTipo'){window._cf=Object.assign(window._cf||{},{[e.target.id==='fMes'?'mes':'tipo']:e.target.value});render()}});
 main.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(linkedClick(a,id,b))return;
   if(a==='vercli'){window._cli=id||null;render();scrollTo(0,0);return}
   if(a==='mov'||a==='editmov'){const c=a==='editmov'?S.caja.find(x=>x.id===id):{};const tipo=c.tipo||b.dataset.tipo;
     modal(tipo==='ingreso'?'Registrar ingreso':'Registrar egreso',movForm(tipo,c),async d=>{const doc={fecha:d.fecha,tipo,descripcion:d.descripcion.trim(),monto:+d.monto,medio:d.medio,categoria:d.categoria,tercero:d.tercero.trim(),nota:d.nota.trim()};return save('caja/'+(c.id||uid('c')),doc).then(ok=>ok&&(toast('Movimiento guardado'),true))})}
