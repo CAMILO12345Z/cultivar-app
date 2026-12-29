@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cultivar · Quimbaya, Quindío">
 <meta property="og:description" content="Lácteos, quesos, café y chocolate 100% cacao colombiano, hechos en el Quindío.">
-<meta property="og:image" content="https://camilo12345z.github.io/cultivar-app/img/og.jpg">
+<meta property="og:image" content="https://camilo12345z.github.io/cultivar-app/img/og-familia.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -228,7 +228,52 @@ h2.gran{font-size:clamp(22px,2.6vw,30px);margin:0}
 @media(min-width:901px){.publico #appView:not(.hidden){display:block}.publico .top{height:auto;padding:12px clamp(16px,3vw,36px);z-index:5}.publico .top .wrap{flex-direction:row;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto}.publico .tabs,.publico #whoName{display:none}.publico .who{border:0;padding:0}}
 .months,.leg,.bars{--navy:light-dark(#1f3a6e,#6f96dd);--teal:light-dark(#0f5257,#4fa9ae);--olive:light-dark(#6f6b2a,#b3ad55);--terra:light-dark(#b4472f,#dd6f54)}
 .publico .top .wrap{width:100%}.toast{width:max-content;border-radius:22px}
+/* ---------- más color y movimiento ---------- */
+#tema{display:flex;align-items:center;justify-content:center;gap:8px}#tema svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}#tema .sol{display:none}:root[data-theme=dark] #tema .sol{display:block}:root[data-theme=dark] #tema .luna{display:none}
+.vitrina{color:var(--k,#fff);transition:background .7s,color .5s}.htxt h1{color:inherit!important}.htxt p{color:inherit;opacity:.92}
+.vitrina .btn.borde{color:inherit;border-color:color-mix(in srgb,currentColor 50%,transparent)}
+.hsel{gap:16px}.hsel button,.hsel button:hover,.hsel button[aria-pressed=true]{color:inherit;border:0;position:relative;padding:0 0 6px}.hsel button{opacity:.78}.hsel button[aria-pressed=true],.hsel button:hover{opacity:1}
+.hsel button::before,.hsel i{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:9px;background:currentColor}.hsel button::before{opacity:.28}.hsel i{transform:scaleX(0);transform-origin:left}.hsel button[aria-pressed=true] i{transform:none}
+.hfotos img{transition:opacity .9s,transform 7s linear}
+/* tarjetas con el color de cada etiqueta */
+.pcard{border:0;background:light-dark(var(--s),color-mix(in srgb,var(--s) 13%,var(--card)));padding:8px;border-radius:22px}
+.pimg,.pimg:hover{border-radius:16px;background:light-dark(color-mix(in srgb,var(--s) 60%,#fff),color-mix(in srgb,var(--s) 24%,var(--card)))}
+.pbody{padding:14px 8px 8px}.pcard h3{color:light-dark(var(--c),var(--ink));font-size:18px}.pbody p,.pcard .pprice small{color:light-dark(color-mix(in srgb,var(--c) 82%,#000),var(--mute))}.pcard .pprice{color:light-dark(var(--c),var(--ink))}
+.pcard button.link,.pcard button.del{color:light-dark(var(--c),var(--ink))}
+.pcard .agrega,.det .agrega{background:light-dark(var(--c),var(--s));border-color:transparent;color:light-dark(#fff,#1b2540)}.pcard .agrega:hover,.det .agrega:hover{background:light-dark(var(--c),var(--s))}
+.pcard .stepper{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08))}
+.pimg .alt{opacity:0;transition:opacity .45s,transform .6s var(--sale)}.pimg .nf,.dfoto .nf{position:absolute;top:auto;bottom:10px;left:10px;background:rgba(255,255,255,.92);color:#1b2540;z-index:1}
+@media(hover:hover){.pcard:hover .alt{opacity:1}.pcard:hover .nf{opacity:0}.pcard:hover{box-shadow:0 22px 34px -22px var(--c)}}
+.mini{background:light-dark(var(--s,var(--soft)),color-mix(in srgb,var(--s,#fff) 22%,var(--card)))}
+.chips button[aria-pressed=true]{background:#1f5a3c;border-color:#1f5a3c}.cartbar{background:#1f5a3c}.cartbar .pila>*{border-color:#1f5a3c}
+.vuelo{position:fixed;z-index:50;width:90px;height:90px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);background:#fff}
+.hojas{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}.hojas i{position:absolute;top:0;width:15px;height:24px;border-radius:0 100% 0 100%}
+/* ficha con varias fotos */
+.dfoto{background:light-dark(var(--s),color-mix(in srgb,var(--s) 16%,var(--card)))}.det .dtxt h2{color:light-dark(var(--c),var(--ink))}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{position:static!important;flex:0 0 100%;scroll-snap-align:start}
+.puntos{position:absolute;bottom:12px;right:12px;display:flex;gap:8px;z-index:1}.puntos button{width:46px;height:46px;min-height:46px;padding:0;border:2px solid #fff;border-radius:12px;overflow:hidden;position:relative}.puntos img{animation:none!important}
+.filtros{scroll-margin-top:84px}
+@media(min-width:901px){.publico .who{flex-direction:row;align-items:center}.publico .who button{width:auto}}
+/* la finca */
+.finca{margin-top:56px;background:#1f5a3c;color:#fff;padding-top:48px;padding-bottom:48px!important}.finca .wrap{display:grid;grid-template-columns:minmax(260px,.8fr) 2fr;gap:clamp(24px,4vw,56px);align-items:center}
+.ftxt{display:grid;gap:16px;justify-items:start}.ftxt h2{color:#fff!important;font-size:clamp(26px,3.2vw,38px)}.ftxt p{margin:0;font-size:16px;color:rgba(255,255,255,.9)}
+.fotos{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}.fotos img{width:100%;height:100%;object-fit:cover;border-radius:16px}.fotos img:first-child{grid-row:span 2}.fotos img:nth-child(2){grid-column:span 2;object-position:50% 35%}
+/* resumen: cada cifra con su color */
+.kpi:not(.hero):nth-child(5n+2){--t:#cbe8e4}.kpi:not(.hero):nth-child(5n+3){--t:#f9d9d3}.kpi:not(.hero):nth-child(5n+4){--t:#fbe3a0}.kpi:not(.hero):nth-child(5n+5){--t:#d6e2f8}
+.kpi:not(.hero){border-color:transparent;background:light-dark(var(--t,#efe4cf),color-mix(in srgb,var(--t,#efe4cf) 14%,var(--card)))}.kpi:not(.hero) .mute{color:light-dark(#4b4f5c,var(--mute))}.kpi:not(.hero) .neg{color:light-dark(#9c3320,var(--red))}
+.tabs button svg,.bnav svg{transition:transform .25s var(--sale)}.tabs button:hover svg,.tabs button[aria-current=true] svg{transform:scale(1.14)}.bnav button[aria-current=true] svg{transform:translateY(-2px) scale(1.1)}
+@media(prefers-reduced-motion:no-preference){
+ .hsel button[aria-pressed=true] i{animation:llena 6s linear both}.pausa .hsel i{animation-play-state:paused!important}.fija .hsel i{animation:none!important}
+ @supports(animation-timeline:view()){.fotos img{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+}
+@keyframes llena{from{transform:scaleX(0)}}@keyframes entra{from{opacity:.2;transform:translateY(50px) scale(.94)}}
+@media(max-width:900px){#tema span{display:none}#tema{width:38px;padding:0;border-radius:50%}.top .who{gap:8px}
+ .finca .wrap{grid-template-columns:1fr}.conbnav .finca{margin-bottom:0}}
+@media(max-width:700px){.hsel{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.hsel button{flex:none;min-height:40px}
+ .fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.fotos img{flex:0 0 78%;height:240px;scroll-snap-align:center;animation:none}
+ .pcard{padding:6px;border-radius:18px}.pimg{border-radius:13px}.pbody{padding:10px 6px 6px}.pcard h3{font-size:15px}}
 </style>
+<script>try{if(localStorage.getItem("tema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -238,7 +283,7 @@ h2.gran{font-size:clamp(22px,2.6vw,30px);margin:0}
 <div id="boot" aria-hidden="true"><svg><use href="#logo"/></svg></div>
 <div id="loginView" class="login">
   <div class="escena" aria-hidden="true">
-    <img src="img/hero-cacao.webp" alt=""><img src="img/hero-leche.webp" alt=""><img src="img/hero-mantequilla.webp" alt="">
+    <img src="img/familia.webp" alt=""><img src="img/hero-cacao.webp" alt=""><img src="img/finca-3.webp" alt="">
     <div class="marca"><svg class="sy"><use href="#logo"/></svg><svg class="pa"><use href="#palabra"/></svg><span>Quimbaya · Quindío · Colombia</span></div>
   </div>
   <form id="loginForm" class="card" autocomplete="on">
@@ -251,7 +296,7 @@ h2.gran{font-size:clamp(22px,2.6vw,30px);margin:0}
     <button class="pri" id="lgBtn" type="submit">Entrar</button>
     <p class="mute small" id="lgState">Cargando…</p>
     <div id="demoBox"></div>
-    <button type="button" class="alcat" id="verCatalogo"><span class="pila"><img src="img/cacao-130.webp" alt=""><img src="img/leche.webp" alt=""><img src="img/mantequilla-250.webp" alt=""></span><span><b>Ver el catálogo</b><small>Sin necesidad de usuario</small></span><i aria-hidden="true">→</i></button>
+    <button type="button" class="alcat" id="verCatalogo"><span class="pila"><img src="img/parmesano.webp" alt=""><img src="img/cacao-130.webp" alt=""><img src="img/yogurt-500.webp" alt=""></span><span><b>Ver el catálogo</b><small>Sin necesidad de usuario</small></span><i aria-hidden="true">→</i></button>
   </form>
 </div>
 
@@ -259,7 +304,7 @@ h2.gran{font-size:clamp(22px,2.6vw,30px);margin:0}
   <header class="top"><div class="wrap">
     <div class="brand"><svg class="sy" aria-hidden="true"><use href="#logo"/></svg><span><svg class="pa" role="img" aria-label="Cultivar"><use href="#palabra"/></svg><small>Quimbaya · Quindío</small></span></div>
     <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
-    <div class="who"><span id="whoName"></span><button id="logout" type="button">Cerrar sesión</button></div>
+    <div class="who"><span id="whoName"></span><button id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="luna" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><g class="sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span>Modo oscuro</span></button><button id="logout" type="button">Cerrar sesión</button></div>
   </div></header>
   <div><div id="stale" class="note hidden" style="margin:16px clamp(16px,3vw,36px) 0">Los datos todavía no han cargado del todo o pueden estar desactualizados.</div>
   <main id="main"></main></div>
@@ -391,6 +436,8 @@ function start(){
   tab=tabs.some(t=>t[0]===h)?h:tabs[0][0];
   drawTabs();render();
 }
+const pintaTema=()=>{const o=document.documentElement.dataset.theme==='dark';$('#tema span').textContent=o?'Modo claro':'Modo oscuro'};pintaTema();
+$('#tema').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('tema',t)}catch(e){}pintaTema()};
 $('#lgVer').onclick=()=>{const i=$('#lgPass'),v=i.type==='password';i.type=v?'text':'password';$('#lgVer').textContent=v?'Ocultar':'Ver';$('#lgVer').setAttribute('aria-pressed',v)};
 let menuHTML='';
 function drawTabs(){
@@ -538,7 +585,7 @@ function vResumen(){
   const posicion=t.saldo+porCobrar-porPagar;
   const rev=cfg().revisar||[];
   return `<section class="band"><div class="wrap">
-  <div class="banner foto" style="--f:url(img/hero-leche.webp);--fy:58%"><span class="sobre">${saludo()}, ${esc(session.nombre)}</span><h1>Resumen general</h1><p>La caja suma ${fmt(t.saldo)} y los clientes deben ${fmt(porCobrar)}. Si todos pagan y se salda lo pendiente con proveedores, la posición neta es ${fmt(posicion)}.</p></div>
+  <div class="banner foto" style="--f:url(img/finca-3.webp);--fy:55%;--c:#1f5a3c"><span class="sobre">${saludo()}, ${esc(session.nombre)}</span><h1>Resumen general</h1><p>La caja suma ${fmt(t.saldo)} y los clientes deben ${fmt(porCobrar)}. Si todos pagan y se salda lo pendiente con proveedores, la posición neta es ${fmt(posicion)}.</p></div>
   <div class="kpis">
    <div class="kpi hero"><span class="mute">Saldo en caja</span><b>${fmt(t.saldo)}</b><span class="mute small">Base ${fmt(cfg().saldoBase)} + ingresos − egresos</span></div>
    <div class="kpi"><span class="mute">Por cobrar a clientes</span><b>${fmt(porCobrar)}</b><span class="mute small">${cart.filter(r=>r.v>0).length} clientes con saldo</span></div>
@@ -666,7 +713,7 @@ function vCuenta(){
   const p=S.portal.find(x=>x.id===session.clienteId);
   if(!p)return `<section class="band"><div class="wrap"><h1>Hola, ${esc(session.nombre)}</h1><p class="mute">${fresh.has('portal')?'Todavía no hay información publicada para tu cuenta.':'Cargando tu información…'}</p></div></section>`;
   return `<section class="band"><div class="wrap">
-  <div class="banner foto" style="--f:url(img/hero-mantequilla.webp);--fy:72%"><span class="sobre">${saludo()}</span><h1>Hola, ${esc(p.nombre)}</h1><p>${p.saldo>0?`Tienes un saldo pendiente de ${fmt(p.saldo)}`:p.saldo<0?`Tienes un saldo a favor de ${fmt(-p.saldo)}`:'Estás al día con tus pagos'} · actualizado ${p.actualizado?new Date(p.actualizado).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}):''}</p>${+p.entregado>0?`<div class="avance" role="img" aria-label="Has pagado ${pct(p)}% de lo recibido"><i style="width:${pct(p)}%"></i></div><span class="small">Has pagado el ${pct(p)}% del producto recibido</span>`:''}<div class="row"><button class="btn" data-a="ircatalogo">Hacer un pedido</button></div></div>
+  <div class="banner foto" style="--f:url(img/familia.webp);--fy:62%"><span class="sobre">${saludo()}</span><h1>Hola, ${esc(p.nombre)}</h1><p>${p.saldo>0?`Tienes un saldo pendiente de ${fmt(p.saldo)}`:p.saldo<0?`Tienes un saldo a favor de ${fmt(-p.saldo)}`:'Estás al día con tus pagos'} · actualizado ${p.actualizado?new Date(p.actualizado).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'short'}):''}</p>${+p.entregado>0?`<div class="avance" role="img" aria-label="Has pagado ${pct(p)}% de lo recibido"><i style="width:${pct(p)}%"></i></div><span class="small">Has pagado el ${pct(p)}% del producto recibido</span>`:''}<div class="row"><button class="btn" data-a="ircatalogo">Hacer un pedido</button></div></div>
   <div class="kpis"><div class="kpi hero"><span class="mute">Saldo pendiente</span><b>${fmt(p.saldo)}</b></div><div class="kpi"><span class="mute">Total recibido en producto</span><b>${fmt(p.entregado)}</b></div><div class="kpi"><span class="mute">Total abonado</span><b>${fmt(p.abonado)}</b></div><div class="kpi"><span class="mute">Unidades en tu tienda</span><b>${fnum((p.stock||[]).reduce((s,x)=>s+(x.unidad==='g'?0:x.cantidad),0))}</b></div></div>
   </div></section>
   <section class="band soft"><div class="wrap grid2">
@@ -681,7 +728,10 @@ function vCuenta(){
 const FAMS={tarrina:'#1f3a6e',vaso:'#0f5257',botella:'#3f5f93',bolsa:'#632c2b',queso:'#6f6b2a'};
 const GRUPOS=[['','Todos'],['lacteos','Lácteos'],['queso','Quesos'],['bolsa','Café y cacao']];
 const grupoDe=f=>f==='queso'?'queso':f==='bolsa'?'bolsa':'lacteos';
-function ilus(f){const c=FAMS[f]||'#1f3a6e',cr='#f7f1e6';
+const TONOS=[[/^mantequilla/,'#1f3a6e','#fbe3a0'],[/^kumis/,'#2f4fa0','#d6e2f8'],[/^leche/,'#0f5c63','#cbe8e4'],[/^yogurt/,'#b03526','#f9d9d3'],[/^skyr/,'#0f5257','#d5ecdf'],[/^cacao/,'#4a2226','#ecd2bf'],[/^cafe/,'#6b3f1d','#f0d8b4'],[/(parmesano|gouda|mozzarella|queso)/,'#5a5024','#f1e3a8']];
+const tono=(id,f)=>{const t=TONOS.find(x=>x[0].test(String(id||'')));return t?{c:t[1],s:t[2]}:{c:FAMS[f]||FAMS.tarrina,s:'#efe4cf'}};
+const tn=(id,f)=>{const t=tono(id,f);return `--c:${t.c};--s:${t.s}`};
+function ilus(f,col){const c=col||FAMS[f]||'#1f3a6e',cr='#f7f1e6';
   const lab=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${cr}"/><svg x="${x+w/2-9}" y="${y+h/2-9}" width="18" height="18" style="color:${c};width:18px;height:18px"><use href="#logo"/></svg>`;
   const s={tarrina:`<ellipse cx="60" cy="40" rx="40" ry="10" fill="${c}"/><path d="M22 42h76l-6 46a8 8 0 0 1-8 7H36a8 8 0 0 1-8-7z" fill="${c}" opacity=".88"/>${lab(40,56,40,24)}`,
    vaso:`<rect x="30" y="22" width="60" height="10" rx="4" fill="${c}"/><path d="M33 34h54l-5 58a6 6 0 0 1-6 5H44a6 6 0 0 1-6-5z" fill="${c}" opacity=".88"/>${lab(42,52,36,26)}`,
@@ -701,20 +751,32 @@ function cartLines(){const ps=catDoc().productos;return Object.entries(cart).fil
 
 // Fotos y textos de fábrica, tomados de las fotos y etiquetas de Cultivar. Lo que el dueño suba o escriba tiene prioridad.
 const CHOCO='Chocolate 100% cacao colombiano, cultivado en el Quindío y procesado artesanalmente desde la finca.',CHOCOUSO='Una bola (8 a 9 g) por cada 100 ml de agua, aguapanela o leche caliente, a unos 90 °C.',MANTE='Mantequilla 100% pura de vaca, hecha a partir de leche de alta calidad.',FRIO='Mantener tapada y refrigerada.';
-const FICHA={'cacao-130':{f:'cacao-130',d:CHOCO,u:['Preparación',CHOCOUSO]},'cacao-250':{f:'cacao-250',d:CHOCO,u:['Preparación',CHOCOUSO]},
- 'mantequilla-250':{f:'mantequilla-250',d:MANTE,u:['Conservación',FRIO]},'mantequilla-500':{f:'mantequilla-500',d:MANTE,u:['Conservación',FRIO]},
- 'kumis-1000':{f:'kumis',d:'Kumis de 100% leche pura de vaca.'},'leche-1000':{f:'leche',d:'Leche pura de vaca, en botella de un litro.'}};
+const KUMI='Kumis de 100% leche pura de vaca.',YOG='Yogurt griego 100% puro de vaca, sin azúcar.',CACAO2=['hero-cacao'],MANT2=['mantequilla-2','hero-mantequilla'];
+// f: foto principal · o: otras fotos · r: la foto es de otra presentación del mismo producto
+const FICHA={'cacao-130':{f:'cacao-130',o:CACAO2,d:CHOCO,u:['Preparación',CHOCOUSO]},'cacao-250':{f:'cacao-250',o:CACAO2,d:CHOCO,u:['Preparación',CHOCOUSO]},'cacao-300':{f:'cacao-250',r:'250 g'},
+ 'mantequilla-250':{f:'mantequilla-250',o:['hero-mantequilla'],d:MANTE,u:['Conservación',FRIO]},'mantequilla-500':{f:'mantequilla-500',o:MANT2,d:MANTE,u:['Conservación',FRIO]},
+ 'kumis-400':{f:'kumis-400',o:['familia'],d:KUMI},'kumis-1000':{f:'kumis',d:KUMI},'leche-1000':{f:'leche',o:['familia'],d:'Leche pura de vaca, en botella de un litro.'},
+ 'yogurt-500':{f:'yogurt-500',o:['yogurt-2'],d:YOG},'yogurt-250':{f:'yogurt-500',o:['yogurt-2'],r:'500 g',d:YOG},
+ 'parmesano':{f:'parmesano',o:['parmesano-2'],d:'Queso tipo parmesano de leche del Quindío, transformado por el maestro quesero Roberto Fellin y madurado de forma natural en cava.',u:['Conservación','Mantener refrigerado.']}};
+const otras=id=>((FICHA[id]||{}).o||[]).map(x=>`img/${x}.webp`);
+const notaFoto=id=>FICHA[id]&&FICHA[id].r&&!fotoSubida(id)?`<span class="tag nf">Foto: ${FICHA[id].r}</span>`:'';
 const fotoDe=id=>fotoSubida(id)||(FICHA[id]?`img/${FICHA[id].f}.webp`:'');
 const descDe=p=>p.descripcion||(FICHA[p.id]||{}).d||'';
 const famDe=id=>{const p=S.productos.find(x=>x.id===id)||catDoc().productos.find(x=>x.id===id);return (p&&p.familia)||famOf(String(id||''))};
-const imagen=(id,alt)=>{const i=fotoDe(id);return i?`<img src="${esc(i)}" alt="${esc(alt)}" loading="lazy">`:ilus(famDe(id))};
-const conMini=(id,html)=>`<span class="conmini"><span class="mini" style="--c:${FAMS[famDe(id)]}" aria-hidden="true">${imagen(id,'')}</span><span>${html}</span></span>`;
-const HERO=[{id:'cacao-130',f:'cacao',n:'Chocolate',t:'Chocolate 100% cacao colombiano',d:'Cultivado en el Quindío y procesado artesanalmente desde la finca.',c:'#4a2226'},
- {id:'leche-1000',f:'leche',n:'Leche',t:'Leche pura de vaca',d:'En botella de un litro, directo de Quimbaya.',c:'#0f4c5c'},
- {id:'mantequilla-250',f:'mantequilla',n:'Mantequilla',t:'Mantequilla 100% pura de vaca',d:'Hecha a partir de leche de alta calidad.',c:'#1f3a6e'},
- {id:'kumis-1000',f:'kumis',n:'Kumis',t:'Kumis de 100% leche pura de vaca',d:'En botella de un litro, para toda la casa.',c:'#3f5583'}];
-let heroI=0,heroQuieto=false;
-setInterval(()=>{if(session&&tab==='catalogo'&&$('.vitrina')&&!heroQuieto&&!document.hidden&&!quieto()&&!$('.modal')&&!$('.vitrina').matches(':hover,:focus-within')&&scrollY<400){heroI=(heroI+1)%HERO.length;render()}},6500);
+const imagen=(id,alt)=>{const i=fotoDe(id);return i?`<img src="${esc(i)}" alt="${esc(alt)}" loading="lazy">`:ilus(famDe(id),tono(id,famDe(id)).c)};
+const conMini=(id,html)=>`<span class="conmini"><span class="mini" style="${tn(id,famDe(id))}" aria-hidden="true">${imagen(id,'')}</span><span>${html}</span></span>`;
+const HERO=[{id:'',f:'familia',n:'Todos',t:'Del campo a tu mesa',d:'Leche, yogurt, kumis, mantequilla y quesos hechos en el Quindío.',c:'#1f5a3c',p:'50% 60%'},
+ {id:'parmesano',f:'parmesano',n:'Queso',t:'Queso tipo parmesano',d:'Transformado por el maestro quesero Roberto Fellin y madurado en cava.',c:'#5a5024',p:'50% 50%'},
+ {id:'yogurt-500',f:'yogurt-2',n:'Yogurt',t:'Yogurt griego sin azúcar',d:'100% puro de vaca, listo para tu fruta favorita.',c:'#b03526',p:'50% 60%'},
+ {id:'cacao-130',f:'hero-cacao',n:'Chocolate',t:'Chocolate 100% cacao colombiano',d:'Cultivado en el Quindío y procesado artesanalmente desde la finca.',c:'#4a2226',p:'50% 72%'},
+ {id:'mantequilla-250',f:'hero-mantequilla',n:'Mantequilla',t:'Mantequilla 100% pura de vaca',d:'Hecha a partir de leche de alta calidad.',c:'#f6c84c',k:'#1f2f5c',p:'50% 72%'},
+ {id:'leche-1000',f:'hero-leche',n:'Leche',t:'Leche pura de vaca',d:'En botella de un litro.',c:'#0f5c63',p:'50% 72%'},
+ {id:'kumis-1000',f:'hero-kumis',n:'Kumis',t:'Kumis de 100% leche pura de vaca',d:'En botellas de 400 ml y un litro.',c:'#2f4fa0',p:'50% 72%'}];
+let heroI=0,heroQuieto=false,heroT=0;
+const heroPausa=()=>document.hidden||$('.modal')||scrollY>500||!$('.vitrina')||$('.vitrina').matches(':hover')||$('.vitrina').contains(document.activeElement);
+setInterval(()=>{if(!session||tab!=='catalogo'||!$('.vitrina')||heroQuieto||quieto())return;const v=$('.vitrina'),p=heroPausa();v.classList.toggle('pausa',!!p);if(p)return;heroT+=250;if(heroT>=6000){heroT=0;heroI=(heroI+1)%HERO.length;render();requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('.hsel'),x=g&&g.querySelector('[aria-pressed=true]');if(x)g.scrollTo({left:x.offsetLeft-g.offsetLeft-20,behavior:'smooth'})}))}},250);
+function fincaHTML(ct){return `<section class="band finca"><div class="wrap"><div class="ftxt"><h2 class="gran">Todo empieza en el potrero</h2><p>Vacas bien adaptadas, buenos suelos y un manejo responsable, en un sistema silvopastoril en Quimbaya.</p><a class="btn" target="_blank" rel="noopener" href="https://instagram.com/${esc(encodeURIComponent(instaDe(ct)))}">Ver más en Instagram</a></div>
+  <div class="fotos" tabindex="0" role="group" aria-label="Fotos de la finca">${[['4','Vaca bajo un árbol, con el cielo azul al fondo'],['2','Vacas en el pasto'],['1','Vaca negra y blanca en la ladera'],['3','Vaca blanca frente a las montañas']].map(x=>`<img src="img/finca-${x[0]}.webp" alt="${x[1]}" loading="lazy">`).join('')}</div></div></section>`}
 const instaDe=ct=>String(ct.instagram||'cultivar.col').trim().replace(/^@/,'');
 const puedePedir=()=>session.rol==='cliente'||(session.rol==='publico'&&!!wa((catDoc().contacto||{}).whatsapp,''));
 const cant=(q,u)=>fnum(q)+(u==='g'?' g':'');
@@ -722,11 +784,11 @@ const pasos=(p,g)=>{const q=cart[p.id]||0;return q?`<div class="stepper${g?' g':
 const precioHTML=p=>{const pr=precioCliente(p);return pr?fmt(pr)+'<small>'+unidadTxt(p.unidad)+'</small>':'<small>Precio a consultar</small>'};
 
 function heroHTML(ct,ps){
-  const h=HERO[heroI],hay=ps.some(p=>p.id===h.id),w=wa(ct.whatsapp,'Hola Cultivar, quiero hacer un pedido.');
-  return `<div class="vitrina" style="--c:${h.c}"><div class="hfotos" aria-hidden="true">${HERO.map((x,i)=>`<img src="img/hero-${x.f}.webp" alt="" class="${i===heroI?'on':''}">`).join('')}</div>
+  const h=HERO[heroI],hay=h.id&&ps.some(p=>p.id===h.id),w=wa(ct.whatsapp,'Hola Cultivar, quiero hacer un pedido.');
+  return `<div class="vitrina${heroQuieto?' fija':''}" style="--c:${h.c};--k:${h.k||'#fff'}"><div class="hfotos" aria-hidden="true">${HERO.map((x,i)=>`<img src="img/${x.f}.webp" alt="" style="object-position:${x.p}" class="${i===heroI?'on':''}">`).join('')}</div>
   <div class="htxt"><span class="sobre">Quimbaya · Quindío</span><h1 data-k="h${heroI}">${h.t}</h1><p data-k="p${heroI}">${h.d}</p>
-  <div class="row">${w?`<a class="btn" target="_blank" rel="noopener" href="${esc(w)}">Pedir por WhatsApp</a>`:''}${hay?`<button class="btn${w?' borde':''}" data-a="det" data-id="${h.id}">Ver producto</button>`:''}<a class="btn borde" target="_blank" rel="noopener" href="https://instagram.com/${esc(encodeURIComponent(instaDe(ct)))}">Instagram</a></div>
-  <div class="hsel" role="group" aria-label="Elegir producto destacado">${HERO.map((x,i)=>`<button type="button" data-a="hero" data-id="${i}" aria-pressed="${i===heroI}">${x.n}</button>`).join('')}</div></div></div>`;
+  <div class="row">${w?`<a class="btn" target="_blank" rel="noopener" href="${esc(w)}">Pedir por WhatsApp</a>`:''}${hay?`<button class="btn${w?' borde':''}" data-a="det" data-id="${h.id}">Ver producto</button>`:`<button class="btn${w?' borde':''}" data-a="productos">Ver productos</button>`}</div>
+  <div class="hsel" role="group" aria-label="Elegir producto destacado">${HERO.map((x,i)=>`<button type="button" data-a="hero" data-id="${i}" aria-pressed="${i===heroI}">${x.n}<i></i></button>`).join('')}</div></div></div>`;
 }
 function vCatalogo(){
   const cd=catDoc(),ct=cd.contacto||{},fam=window._fam||'',qt=nrm(window._qc),adm=['dueno','contador'].includes(session.rol),cl=session.rol==='cliente',pide=puedePedir();
@@ -736,24 +798,24 @@ function vCatalogo(){
   const head=vitrina?heroHTML(ct,todos)+`<div class="ph"><div><h2 class="gran">Nuestros productos</h2><p>${esc(ct.intro||'Lácteos, quesos, café y cacao hechos en el Quindío. Escríbenos para hacer tu pedido.')}</p></div></div>`
    :`<div class="ph"><div><h1>${cl?'Haz tu pedido':'Catálogo'}</h1><p>${cl?'Elige cantidades y envíalo. Te confirmamos por este medio.':'Así ven el catálogo los clientes y visitantes. Las fotos se cambian aquí mismo.'}</p></div>${adm?`<button data-a="copiarlink">Copiar link público</button>`:''}</div>`;
   const CHIP={'':'','lacteos':'leche-1000','queso':'parmesano','bolsa':'cacao-250'};
-  const card=(p,i)=>`<article class="pcard" data-k="${esc(p.id)}" style="--i:${Math.min(i,11)};--c:${FAMS[p.familia]||FAMS.tarrina}"><button type="button" class="pimg" data-a="det" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)} ${esc(p.presentacion)}">${imagen(p.id,'')}${p.disponible?'':'<span class="tag out">Agotado</span>'}<span class="ver" aria-hidden="true">Ver detalle</span></button>
+  const card=(p,i)=>`<article class="pcard" data-k="${esc(p.id)}" style="--i:${Math.min(i,11)};${tn(p.id,p.familia)}"><button type="button" class="pimg" data-a="det" data-id="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)} ${esc(p.presentacion)}">${imagen(p.id,'')}${otras(p.id)[0]?`<img class="alt" src="${otras(p.id)[0]}" alt="" loading="lazy">`:''}${notaFoto(p.id)}${p.disponible?'':'<span class="tag out">Agotado</span>'}<span class="ver" aria-hidden="true">Ver detalle</span></button>
     <div class="pbody"><h3>${esc(p.nombre)}</h3><p>${esc(p.presentacion)}</p>
     <div class="pprice">${precioHTML(p)}</div>
     ${pide&&p.disponible?pasos(p):''}
     ${adm?`<div class="row"><button class="link" data-a="foto" data-id="${esc(p.id)}">${fotoDe(p.id)?'Cambiar foto':'Subir foto'}</button>${fotoSubida(p.id)?`<button class="del" data-a="quitarfoto" data-id="${esc(p.id)}">Quitar</button>`:''}<button class="link" data-a="producto" data-id="${esc(p.id)}">Editar</button></div>`:''}</div></article>`;
   const lines=pide?cartLines():[],tot=lines.reduce((s,l)=>s+l.cantidad*l.precio,0);
   return `<section class="band"><div class="wrap">${head}
-  <div class="filtros"><div class="chips" role="group" aria-label="Filtrar">${GRUPOS.map(([k,l])=>`<button type="button" data-a="fam" data-id="${k}" aria-pressed="${k===fam}">${CHIP[k]?`<span class="mini" style="--c:${FAMS[famDe(CHIP[k])]}" aria-hidden="true">${imagen(CHIP[k],'')}</span>`:''}${l}</button>`).join('')}</div>
+  <div class="filtros"><div class="chips" role="group" aria-label="Filtrar">${GRUPOS.map(([k,l])=>`<button type="button" data-a="fam" data-id="${k}" aria-pressed="${k===fam}">${CHIP[k]?`<span class="mini" style="${tn(CHIP[k])}" aria-hidden="true">${imagen(CHIP[k],'')}</span>`:''}${l}</button>`).join('')}</div>
   <input id="fCat" type="search" placeholder="Buscar producto" aria-label="Buscar producto" value="${esc(window._qc||'')}"></div>
   ${ps.length?`<div class="pgrid">${ps.map(card).join('')}</div>`:`<div class="empty">${todos.length?'No encontramos productos con ese filtro.':'Pronto publicaremos los productos aquí.'}</div>`}
-  ${lines.length?`<div class="cartbar"><span class="pila" aria-hidden="true">${lines.slice(0,3).map(l=>`<span class="mini" style="--c:${FAMS[famDe(l.id)]}">${imagen(l.id,'')}</span>`).join('')}</span><span class="grow"><b>${lines.length} ${lines.length===1?'producto':'productos'}</b>${tot?' · '+fmt(tot):''}</span><button data-a="vercarrito">Revisar y enviar</button></div>`:''}
-  </div></section>`;
+  ${lines.length?`<div class="cartbar"><span class="pila" aria-hidden="true">${lines.slice(0,3).map(l=>`<span class="mini" style="${tn(l.id,famDe(l.id))}">${imagen(l.id,'')}</span>`).join('')}</span><span class="grow"><b>${lines.length} ${lines.length===1?'producto':'productos'}</b>${tot?' · '+fmt(tot):''}</span><button data-a="vercarrito">Revisar y enviar</button></div>`:''}
+  </div></section>${vitrina?fincaHTML(ct):''}`;
 }
 function detalle(id){
   const ps=catDoc().productos||[],p=ps.find(x=>x.id===id);if(!p)return;
   const ct=catDoc().contacto||{},f=FICHA[id]||{},var_=ps.filter(x=>x.nombre===p.nombre),w=wa(ct.whatsapp,'Hola Cultivar, quiero pedir: '+p.nombre+' '+p.presentacion),n=cartLines().length;
-  const html=`<div class="card det" style="--c:${FAMS[p.familia]||FAMS.tarrina}"><button type="button" class="cerrar" data-a="cerrar" aria-label="Cerrar">×</button>
-  <div class="dfoto" data-k="${esc(id)}">${imagen(id,p.nombre+' '+p.presentacion)}</div>
+  const html=`<div class="card det" style="${tn(p.id,p.familia)}"><button type="button" class="cerrar" data-a="cerrar" aria-label="Cerrar">×</button>
+  <div class="dfoto" data-k="${esc(id)}">${otras(id).length&&fotoDe(id)?`<div class="gal" tabindex="0" role="group" aria-label="Fotos de ${esc(p.nombre)}">${[fotoDe(id),...otras(id)].map((x,i)=>`<img src="${esc(x)}" alt="${esc(p.nombre)}, foto ${i+1}">`).join('')}</div><div class="puntos">${[0,...otras(id)].map((x,i)=>`<button type="button" data-a="gal" data-id="${i}" aria-label="Ver foto ${i+1}"><img src="${esc(i?x:fotoDe(id))}" alt=""></button>`).join('')}</div>`:imagen(id,p.nombre+' '+p.presentacion)}${notaFoto(id)}</div>
   <div class="dtxt"><span class="sobre">${esc((GRUPOS.find(g=>g[0]===grupoDe(p.familia))||['',''])[1])}</span><h2>${esc(p.nombre)}</h2>
   ${descDe(p)?`<p>${esc(descDe(p))}</p>`:''}
   ${var_.length>1?`<div class="chips" role="group" aria-label="Presentación">${var_.map(x=>`<button type="button" data-a="det" data-id="${esc(x.id)}" aria-pressed="${x.id===id}">${esc(x.presentacion||x.nombre)}</button>`).join('')}</div>`:`<p class="mute">${esc(p.presentacion)}</p>`}
@@ -770,7 +832,19 @@ function clicCatalogo(a,id){
   if(a==='det'){detalle(id);return true}
   if(a==='cerrar'){cierra();return true}
   if(a==='hero'){heroI=+id;heroQuieto=true;render();return true}
+  if(a==='productos'){$('.filtros')?.scrollIntoView({behavior:quieto()?'auto':'smooth',block:'start'});return true}
+  if(a==='gal'){const g=$('.gal');g&&g.scrollTo({left:g.clientWidth*id,behavior:quieto()?'auto':'smooth'});return true}
   return false}
+// La foto del producto vuela hasta el pedido
+function vuela(b){if(quieto())return;const o=(b.closest('.det')||b.closest('.pcard'))?.querySelector('.dfoto img,.pimg img,.dfoto>svg,.pimg>svg');if(!o)return;const a=o.getBoundingClientRect(),c=o.cloneNode(true),l=90;
+  c.className='vuelo';c.removeAttribute('style');c.style.left=a.left+a.width/2-l/2+'px';c.style.top=Math.max(20,a.top+a.height/2-l/2)+'px';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const d=$('.cartbar .pila')?.getBoundingClientRect();if(!d)return;document.body.append(c);const x=d.left+d.width/2-(a.left+a.width/2),y=d.top+d.height/2-Math.max(20+l/2,a.top+a.height/2);
+    c.animate([{transform:'scale(1.3)',opacity:.95},{transform:`translate(${x*.5}px,${y*.5-90}px) scale(.9) rotate(-8deg)`,opacity:1,offset:.5},{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:.5}],{duration:620,easing:'cubic-bezier(.4,.1,.4,1)'}).onfinish=()=>c.remove();setTimeout(()=>c.remove(),900)}))}
+// Lluvia de hojas al enviar un pedido
+function hojas(){if(quieto())return;const k=document.createElement('div');k.className='hojas';k.setAttribute('aria-hidden','true');const col=['#1f5a3c','#6f9a3a','#f6c84c','#de7b4a','#0f5c63'];
+  for(let i=0;i<26;i++){const h=document.createElement('i');h.style.background=col[i%5];h.style.left=Math.random()*100+'%';k.append(h);const dx=(Math.random()-.5)*220;
+    h.animate([{transform:'translateY(-40px) rotate(0)',opacity:1},{transform:`translate(${dx}px,${innerHeight+60}px) rotate(${360+Math.random()*540}deg)`,opacity:.9}],{duration:1800+Math.random()*1400,delay:Math.random()*500,easing:'cubic-bezier(.3,.2,.6,1)',fill:'both'})}
+  document.body.append(k);setTimeout(()=>k.remove(),3800)}
 function brinca(){if(quieto())return;requestAnimationFrame(()=>requestAnimationFrame(()=>$('.cartbar')?.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'})))}
 function pedidoWhatsApp(){
   const ls=cartLines(),tot=ls.reduce((s,l)=>s+l.cantidad*l.precio,0),falta=ls.some(l=>!l.precio);
@@ -820,7 +894,7 @@ function vImpacto(){
   if(!i)return `<section class="band"><div class="wrap"><h1>Impacto</h1><p class="mute">${fresh.has('indicadores')?'Los indicadores se publican cuando el equipo actualiza la app.':'Cargando…'}</p></div></section>`;
   const pm=i.porMes||[],max=Math.max(1,...pm.map(m=>m.u));
   return `<section class="band"><div class="wrap">
-  <div class="banner foto" style="--f:url(img/hero-cacao.webp);--fy:80%;--c:var(--cacao)"><span class="sobre">Informe para cooperantes</span><h1>Hola, ${esc(session.nombre)}</h1><p>${esc(i.mensaje||'Gracias por acompañar a Cultivar. Aquí ves cómo avanza el proyecto con datos actualizados de la operación.')}</p></div>
+  <div class="banner foto" style="--f:url(img/finca-2.webp);--fy:40%;--c:#1f5a3c"><span class="sobre">Informe para cooperantes</span><h1>Hola, ${esc(session.nombre)}</h1><p>${esc(i.mensaje||'Gracias por acompañar a Cultivar. Aquí ves cómo avanza el proyecto con datos actualizados de la operación.')}</p></div>
   <div class="kpis">
    <div class="kpi hero"><span class="mute">Tiendas y clientes atendidos</span><b>${fnum(i.clientes)}</b></div>
    <div class="kpi"><span class="mute">Unidades entregadas</span><b>${fnum(i.unidades)}</b></div>
@@ -951,13 +1025,13 @@ const alClic=e=>{
   if(a==='fam'){window._fam=id;render();return}
   if(a==='pf'){window._pf=id;render();return}
   if(a==='ircatalogo'||a==='irfeed'){tab=a==='irfeed'?'feed':'catalogo';location.hash=tab;render();scrollTo(0,0);return}
-  if(a==='qty'){const p=catDoc().productos.find(x=>x.id===id);if(!p)return;cart[id]=Math.max(0,(cart[id]||0)+(+b.dataset.d)*paso(p));if(!cart[id])delete cart[id];saveCart();render();if($('.det'))detalle(id);brinca();return}
+  if(a==='qty'){const p=catDoc().productos.find(x=>x.id===id);if(!p)return;cart[id]=Math.max(0,(cart[id]||0)+(+b.dataset.d)*paso(p));if(!cart[id])delete cart[id];saveCart();render();if($('.det'))detalle(id);if(+b.dataset.d>0)vuela(b);brinca();return}
   if(a==='vercarrito'&&session.rol==='publico'){pedidoWhatsApp();return}
   if(a==='vercarrito'){const ls=cartLines();const tot=ls.reduce((s,l)=>s+l.cantidad*l.precio,0);
     modal('Tu pedido',`<table><tbody>${ls.map(l=>`<tr><td>${conMini(l.id,esc(l.producto))}</td><td class="num">${fnum(l.cantidad)}${l.unidad==='g'?' g':''}</td><td class="num">${l.precio?fmt(l.cantidad*l.precio):'—'}</td></tr>`).join('')}<tr><td><b>Total estimado</b></td><td></td><td class="num"><b>${fmt(tot)}</b></td></tr></tbody></table>
     <label style="margin-top:16px">Nota para Cultivar (opcional)<textarea name="nota" style="min-height:80px" placeholder="Ej.: entregar el jueves en la mañana"></textarea></label><p class="small mute">El valor final lo confirma Cultivar al entregar.</p>`,
     async d=>{const pid=uid('ped');const doc={clienteId:session.clienteId,cliente:session.nombre,fecha:today(),creado:new Date().toISOString(),estado:'nuevo',items:ls,total:tot,nota:(d.nota||'').trim().slice(0,500),origen:'cliente'};
-      const err=await API.add('pedidos',pid,doc);if(err)return'No se pudo enviar el pedido. Intenta de nuevo.';local('pedidos',pid,doc);cart={};saveCart();toast('Pedido enviado. Te avisaremos cuando esté confirmado.');irTab('mispedidos');return true},'Enviar pedido');return}
+      const err=await API.add('pedidos',pid,doc);if(err)return'No se pudo enviar el pedido. Intenta de nuevo.';local('pedidos',pid,doc);cart={};saveCart();toast('Pedido enviado. Te avisaremos cuando esté confirmado.');irTab('mispedidos');hojas();return true},'Enviar pedido');return}
   if(a==='confped'){const p=S.pedidos.find(x=>x.id===id);const x=Object.assign({},p);delete x.id;x.estado='confirmado';x.confirmado=today();save('pedidos/'+id,x).then(ok=>ok&&toast('Pedido confirmado'));return}
   if(a==='canped'){const p=S.pedidos.find(x=>x.id===id);modal('Cancelar pedido',`<p>${esc(p.cliente||cli(p.clienteId).nombre)} · ${fmt(p.total)}</p>`,async()=>{const x=Object.assign({},p);delete x.id;x.estado='cancelado';return save('pedidos/'+id,x)},'Cancelar pedido');return}
   if(a==='entped'){const p=S.pedidos.find(x=>x.id===id);
