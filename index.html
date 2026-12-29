@@ -276,17 +276,16 @@ h2.gran{font-size:clamp(22px,2.6vw,30px);margin:0}
 :root{--mute:light-dark(#545967,#a4aec0)}
 body{background:light-dark(#e9ecdf,#0f1720)}
 #fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(#e6e2d3,#5d7a4c)}
-.paisaje-foto{position:absolute;inset:0;background:url(img/fondo-cafetero.webp) 50% 60%/cover;transform-origin:50% 45%}
-#fondo::after{content:"";position:absolute;inset:0;background:light-dark(rgba(255,252,240,.16),rgba(9,16,26,.62))}
-@media(max-aspect-ratio:1/1){.paisaje-foto{background-image:url(img/fondo-cafetero-m.webp);background-position:50% 100%}}
+.paisaje-foto{position:absolute;inset:0;background:url(img/fondo-quindio.webp) 50% 60%/cover}
+@media(min-aspect-ratio:1/1) and (min-width:1700px),(min-aspect-ratio:1/1) and (min-width:1000px) and (min-resolution:1.4dppx){.paisaje-foto{background-image:url(img/fondo-quindio-4k.webp)}}
+#fondo::after{content:"";position:absolute;inset:0;background:light-dark(rgba(255,252,240,.04),rgba(9,16,26,.62))}
+@media(max-aspect-ratio:1/1){.paisaje-foto{background-image:url(img/fondo-quindio-m.webp);background-position:50% 100%}}
 .credito{width:fit-content;max-width:calc(100% - 32px);margin:28px auto 20px;padding:5px 12px;border-radius:12px;font-size:12px;line-height:1.4;text-align:center;color:#fff;background:rgba(18,32,22,.72)}.credito a{color:inherit;text-decoration:underline}
 /* el contenido se apoya sobre el paisaje */
 .login{background:none}.login .card{background:none}
 main .wrap>.scroll{background:var(--card);border-radius:14px;padding:4px 10px}.hueso{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06))}
 .empty,.alcat{background:var(--card)}
 .finca{position:relative;margin-top:110px}.finca::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:64px;background:#1f5a3c;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 34C90 6 170 2 260 30C340 8 420 0 520 26C640 52 720 10 830 16C930 22 980 46 1080 28C1190 6 1300 4 1440 36V64H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 34C90 6 170 2 260 30C340 8 420 0 520 26C640 52 720 10 830 16C930 22 980 46 1080 28C1190 6 1300 4 1440 36V64H0Z'/%3E%3C/svg%3E") 0 0/100% 100%}
-@media(prefers-reduced-motion:no-preference){.paisaje-foto{animation:paneo 70s ease-in-out infinite alternate}}
-@keyframes paneo{from{transform:scale(1.01)}to{transform:scale(1.09)}}
 @media(max-width:900px){.login .card{background:light-dark(#fdf6e6,var(--card))}}
 main .wrap>.ph,main .wrap>p.small.mute{background:light-dark(rgba(255,255,255,.92),rgba(20,30,44,.9));border-radius:16px}main .wrap>.ph{padding:16px 20px}main .wrap>p.small.mute{width:fit-content;padding:6px 12px}
 @media(min-width:901px){.login .card{background:light-dark(rgba(255,255,255,.94),rgba(23,32,48,.94));border-radius:26px;padding:40px 38px;box-shadow:0 30px 60px -30px rgba(60,70,30,.45)}.login .alcat{background:var(--soft)}}
